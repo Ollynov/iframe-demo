@@ -200,35 +200,3 @@ export type AppProtocol = {
   parent: ParentApi;
   iframe: IframeApi;
 };
-
-/**
- * Example: parent registers handlers for iframe -> parent calls.
- */
-// export const attachParentHandlers = () =>
-//   createParentRpcServer<ParentApi>({
-//     allowedOrigin: "https://widget.example.com", // expected iframe origin
-//     handlers: {
-//       getUrl: () => window.location.href,
-//       requestConfirmation: async ({ message }) => {
-//         return window.confirm(message);
-//       },
-//     },
-//   });
-
-// /**
-//  * Example: iframe calls parent APIs with full typing and awaitable responses.
-//  */
-// export const getParentWindow = () =>
-//   createIframeMessenger<ParentApi>({
-//     targetWindow: window.parent,
-//     targetOrigin: "https://app.example.com", // expected parent origin
-//   });
-
-// /**
-//  * Example: parent calling back into iframe (if desired).
-//  */
-// export const getChildWindow = (iframeEl: HTMLIFrameElement) =>
-//   createIframeMessenger<IframeApi>({
-//     targetWindow: iframeEl.contentWindow as Window,
-//     targetOrigin: "https://widget.example.com",
-//   });

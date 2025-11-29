@@ -118,26 +118,3 @@ export function createParentRpcServer(options) {
   selfWindow.addEventListener("message", onMessage);
   return () => selfWindow.removeEventListener("message", onMessage);
 }
-
-// Example helpers to mirror the TS exports (optional)
-// export const attachParentHandlers = () =>
-//   createParentRpcServer({
-//     allowedOrigin: "https://widget.example.com",
-//     handlers: {
-//       getUrl: () => window.location.href,
-//       requestConfirmation: async ({ message }) => window.confirm(message),
-//       setParentMessage: ({ text }) => console.log("From iframe:", text),
-//     },
-//   });
-
-// export const getParentWindow = () =>
-//   createIframeMessenger({
-//     targetWindow: window.parent,
-//     targetOrigin: "https://app.example.com",
-//   });
-
-// export const getChildWindow = (iframeEl) =>
-//   createIframeMessenger({
-//     targetWindow: iframeEl.contentWindow,
-//     targetOrigin: "https://widget.example.com",
-//   });
