@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Parent</h1>
+    <button id="ask">Send text to iframe</button>
+    <div
+      id="parent-log"
+      style="margin: 12px 0; padding: 8px; border: 1px solid #ccc"
+    >
+      Waiting for message from iframe...
+    </div>
+    <iframe
+      id="child"
+      src="http://localhost:3001/iframe.html"
+      style="width: 100%; height: 300px"
+    ></iframe>
+    <script type="module">
+      import {
+        createParentRpcServer,
+        createIframeMessenger,
+      } from "./dist/typed-bridge.js";
+
+      // Parent handlers for iframe -> parent calls
+      createParentRpcServer({
+        allowedOrigin: "http://localhost:3001",
+        handlers: {
+          getUrl: () => window.location.href,
+          requestConfirmation: ({ message }) => window.confirm(message),
+          setParentMessage: ({ text }) => {
+            const log = document.getElementById("parent-log");
+            if (log) log.textContent = `From iframe: ${text}`;
+          },
+        },
+      });
+
+      // Parent -> iframe messenger
+      const iframeEl = document.getElementById("child");
+      const child = createIframeMessenger({
+        targetWindow: iframeEl.contentWindow,
+        targetOrigin: "http://localhost:3001",
+      });
+
+      document.getElementById("ask").onclick = async () => {
+        const text = window.prompt(
+          "Text to send to iframe:",
+          "Hello from parent"
+        );
+        if (text == null) return;
+        await child.send({ event: "setMessage", text });
+        alert("Sent to iframe");
+      };
+    </script>
+  </body>
+</html>
